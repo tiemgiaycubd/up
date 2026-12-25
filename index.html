@@ -16,147 +16,338 @@
             background-color: #FAFAFA;
             color: #18181B;
             -webkit-font-smoothing: antialiased;
+            -webkit-tap-highlight-color: transparent;
         }
 
-        /* Nút chung */
+        /* Ẩn thanh cuộn ngang nhưng vẫn vuốt được trên điện thoại */
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+        .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+        /* Nút chính */
         .btn-solid {
             background-color: #18181B; color: #FFFFFF;
             border-radius: 9999px; padding: 12px 24px;
             font-weight: 600; font-size: 15px;
             transition: all 0.2s ease; cursor: pointer; border: none;
-            display: inline-flex; justify-content: center; align-items: center;
+            display: inline-flex; justify-content: center; align-items: center; gap: 8px;
         }
-        .btn-solid:hover { background-color: #27272A; }
-        .btn-solid:disabled { background-color: #A1A1AA; cursor: not-allowed; }
+        .btn-solid:hover:not(:disabled) { background-color: #27272A; }
+        .btn-solid:active:not(:disabled) { transform: scale(0.98); }
+        .btn-solid:disabled { background-color: #A1A1AA; cursor: not-allowed; opacity: 0.8; }
 
         .btn-outline {
-            background-color: transparent; color: #18181B;
+            background-color: #FFFFFF; color: #18181B;
             border-radius: 9999px; padding: 12px 24px;
             font-weight: 600; font-size: 15px;
             border: 1.5px solid #E4E4E7;
             transition: all 0.2s ease; cursor: pointer;
-            display: inline-flex; justify-content: center; align-items: center;
+            display: inline-flex; justify-content: center; align-items: center; gap: 8px;
         }
-        .btn-outline:hover { background-color: #F4F4F5; }
+        .btn-outline:hover:not(:disabled) { background-color: #F4F4F5; }
+        .btn-outline:active:not(:disabled) { transform: scale(0.98); }
 
-        /* Nút Tag Size (Dùng cho cả Upload và Lọc) */
+        /* Nút Tag Size */
         .tag-btn {
-            background-color: #FFFFFF; color: #71717A;
-            border-radius: 8px; padding: 8px 16px;
-            font-size: 14px; font-weight: 600;
-            border: 1px solid #E4E4E7;
-            transition: all 0.2s ease; cursor: pointer;
+            background-color: #FFFFFF; color: #52525B;
+            border-radius: 10px; padding: 10px 14px;
+            font-size: 14px; font-weight: 700;
+            border: 1.5px solid #E4E4E7;
+            transition: all 0.15s ease; cursor: pointer;
+            min-width: 48px; text-align: center;
+            flex-shrink: 0;
+            user-select: none;
         }
         .tag-btn.active {
             background-color: #18181B; color: #FFFFFF;
             border-color: #18181B;
+            box-shadow: 0 2px 6px rgba(24, 24, 27, 0.2);
+        }
+
+        /* Tab điều hướng chính */
+        .main-tab-btn {
+            flex: 1;
+            padding: 12px 16px;
+            border-radius: 14px;
+            font-weight: 700;
+            font-size: 14px;
+            color: #71717A;
+            transition: all 0.2s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            cursor: pointer;
+            border: none;
+            background: transparent;
+        }
+        .main-tab-btn.active {
+            background-color: #18181B;
+            color: #FFFFFF;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
         }
 
         .input-flat {
             background-color: #F4F4F5; color: #18181B;
-            border-radius: 12px; padding: 12px 18px;
-            font-size: 15px; border: 1px solid #E4E4E7;
+            border-radius: 12px; padding: 12px 16px;
+            font-size: 15px; border: 1.5px solid #E4E4E7;
             outline: none; width: 100%; transition: all 0.2s ease;
         }
         .input-flat:focus { border-color: #18181B; background-color: #FFFFFF; }
-        
-        @keyframes fadeIn { 0% { opacity: 0; } 100% { opacity: 1; } }
-        .animate-fade-in { animation: fadeIn 0.3s forwards; }
+
+        /* =========================================================
+           SỬA TRIỆT ĐỂ LỖI ĐÈ ẢNH TRÊN iOS SAFARI & ĐIỆN THOẠI
+           Dùng padding-bottom: 100% thay vì aspect-square trên Grid
+           ========================================================= */
+        .ios-safe-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 12px;
+            width: 100%;
+        }
+        @media (min-width: 768px) {
+            .ios-safe-grid {
+                grid-template-columns: repeat(4, minmax(0, 1fr));
+                gap: 16px;
+            }
+        }
+        .ios-safe-card {
+            position: relative;
+            width: 100%;
+            min-width: 0;
+            background-color: #F4F4F5;
+            border-radius: 16px;
+            overflow: hidden;
+            border: 1px solid #E4E4E7;
+            isolation: isolate;
+            -webkit-transform: translateZ(0);
+            transform: translateZ(0);
+        }
+        .ios-square-box {
+            position: relative;
+            width: 100%;
+            height: 0;
+            padding-bottom: 100%; /* Tỷ lệ 1:1 tuyệt đối trên mọi phiên bản iOS Safari */
+            overflow: hidden;
+            background-color: #F4F4F5;
+        }
+        .ios-square-box img {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
+        @keyframes fadeIn { 0% { opacity: 0; transform: translateY(4px); } 100% { opacity: 1; transform: translateY(0); } }
+        .animate-fade-in { animation: fadeIn 0.25s ease-out forwards; }
     </style>
 </head>
-<body class="antialiased min-h-screen">
+<body class="antialiased min-h-screen pb-16">
 
     <!-- Modal Mật Khẩu -->
     <div id="password-modal" class="fixed inset-0 z-50 bg-black/60 backdrop-blur-sm flex items-center justify-center p-4">
         <div class="bg-white rounded-3xl p-8 max-w-sm w-full text-center shadow-2xl animate-fade-in">
-            <h2 class="text-2xl font-bold mb-6 text-zinc-900">Mã Quản Trị</h2>
-            <input type="password" id="pass-input" autocomplete="off" class="input-flat mb-4 text-center tracking-[0.5em] text-2xl font-bold" placeholder="••••">
+            <div class="w-14 h-14 bg-zinc-100 rounded-2xl flex items-center justify-center mx-auto mb-4">
+                <svg class="w-7 h-7 text-zinc-900" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"></path>
+                </svg>
+            </div>
+            <h2 class="text-2xl font-bold mb-2 text-zinc-900">Mã Quản Trị</h2>
+            <p class="text-xs text-zinc-500 mb-6">Nhập mã PIN để quản lý kho giày</p>
+            <input type="password" inputmode="numeric" id="pass-input" autocomplete="off" class="input-flat mb-4 text-center tracking-[0.5em] text-2xl font-bold" placeholder="••••">
             <p id="pass-error" class="text-red-500 text-sm mb-4 font-medium hidden">Sai mã PIN. Vui lòng thử lại!</p>
-            <button id="submit-pass-btn" class="w-full btn-solid py-3">Truy cập hệ thống</button>
+            <button id="submit-pass-btn" class="w-full btn-solid py-3.5">Truy cập hệ thống</button>
         </div>
     </div>
 
     <!-- Khung Admin Chính -->
-    <div id="admin-section" class="hidden max-w-4xl mx-auto p-4 md:p-8 pb-24 animate-fade-in">
-        <div class="flex items-center justify-center pb-6 mb-8 mt-2 border-b border-zinc-200">
-            <h2 class="text-2xl font-bold text-zinc-900 tracking-tight flex items-center gap-2">
-                <svg class="w-6 h-6 text-blue-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"></path></svg>
-                Trung Tâm Quản Trị
+    <div id="admin-section" class="hidden max-w-4xl mx-auto px-3 sm:px-6 pt-4 pb-20 animate-fade-in">
+        
+        <!-- Header -->
+        <div class="flex items-center justify-between pb-4 mb-4 border-b border-zinc-200">
+            <h2 class="text-xl sm:text-2xl font-bold text-zinc-900 tracking-tight flex items-center gap-2">
+                <svg class="w-6 h-6 text-blue-600 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"></path>
+                </svg>
+                Quản Trị Kho Giày
             </h2>
+            <button id="toggle-announce-btn" class="text-xs font-semibold px-3 py-2 rounded-full bg-blue-50 text-blue-700 border border-blue-200 hover:bg-blue-100 transition flex items-center gap-1.5">
+                <span>📢</span> Hẹn giờ
+            </button>
         </div>
 
-        <!-- Cài Đặt Thông Báo Ngày Giờ Lên Hàng -->
-        <div class="bg-white p-6 md:p-8 rounded-3xl border border-zinc-200 shadow-sm mb-8 bg-blue-50/30">
-            <h3 class="text-lg font-bold text-zinc-900 mb-2">📢 Hẹn Giờ Lên Lô Hàng Mới</h3>
-            <p class="text-sm text-zinc-500 mb-5">Chọn ngày giờ để hiện thanh thông báo trên web khách hàng. Bấm "Tắt" để gỡ bỏ.</p>
-            
-            <div class="flex flex-col md:flex-row gap-3">
-                <input type="datetime-local" id="announce-time" class="input-flat flex-grow bg-white">
-                <button id="save-announce-btn" class="btn-solid bg-blue-600 hover:bg-blue-700 whitespace-nowrap">Lưu thông báo</button>
-                <button id="clear-announce-btn" class="btn-outline text-red-600 border-red-200 hover:bg-red-50 whitespace-nowrap">Tắt thông báo</button>
+        <!-- Cài Đặt Thông Báo Ngày Giờ Lên Hàng (Có thể thu gọn để giao diện điện thoại thoáng hơn) -->
+        <div id="announce-panel" class="hidden bg-white p-5 rounded-3xl border border-blue-200 shadow-sm mb-5 bg-blue-50/40 animate-fade-in">
+            <div class="flex items-center justify-between mb-2">
+                <h3 class="text-base font-bold text-zinc-900">📢 Hẹn Giờ Lên Lô Hàng Mới</h3>
+                <button id="close-announce-panel" class="text-zinc-400 hover:text-zinc-700 text-sm font-bold px-2 py-1">✕</button>
             </div>
-            <div id="announce-status" class="text-sm font-semibold mt-3 h-5 text-green-600"></div>
+            <p class="text-xs text-zinc-500 mb-4">Chọn ngày giờ để hiện thanh thông báo trên web khách hàng. Bấm "Tắt" để gỡ bỏ.</p>
+            
+            <div class="flex flex-col sm:flex-row gap-2.5">
+                <input type="datetime-local" id="announce-time" class="input-flat flex-grow bg-white text-sm">
+                <button id="save-announce-btn" class="btn-solid bg-blue-600 hover:bg-blue-700 whitespace-nowrap text-sm py-3">Lưu thông báo</button>
+                <button id="clear-announce-btn" class="btn-outline text-red-600 border-red-200 hover:bg-red-50 whitespace-nowrap text-sm py-3">Tắt thông báo</button>
+            </div>
+            <div id="announce-status" class="text-xs font-semibold mt-3 min-h-[16px] text-green-600"></div>
         </div>
 
-        <!-- Khu vực Upload -->
-        <div class="bg-white p-6 md:p-8 rounded-3xl border border-zinc-200 shadow-sm mb-12">
-            <h3 class="text-lg font-bold text-zinc-900 mb-5">Đăng Giày Mới</h3>
+        <!-- THANH CHUYỂN ĐỔI 2 TAB RIÊNG BIỆT (STICKY) -->
+        <div class="sticky top-2 z-30 bg-white/95 backdrop-blur-md p-1.5 rounded-2xl border border-zinc-200 shadow-sm mb-6 flex gap-1.5">
+            <button id="tab-btn-upload" class="main-tab-btn active" type="button">
+                <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12"></path>
+                </svg>
+                <span>Up Ảnh</span>
+                <span id="queue-badge" class="hidden bg-blue-500 text-white text-[11px] px-2 py-0.5 rounded-full font-bold">0</span>
+            </button>
+            <button id="tab-btn-album" class="main-tab-btn" type="button">
+                <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M4 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2V6zM14 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2zM14 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z"></path>
+                </svg>
+                <span>Album & Xóa</span>
+                <span id="total-shoes-badge" class="bg-zinc-200 text-zinc-700 text-[11px] px-2 py-0.5 rounded-full font-bold">0</span>
+            </button>
+        </div>
+
+        <!-- =======================================================
+             TAB 1: UP ẢNH VỚI CHỨC NĂNG HÀNG CHỜ THEO NHIỀU SIZE
+             ======================================================= -->
+        <div id="tab-panel-upload" class="space-y-6 animate-fade-in">
             
-            <input type="file" id="image-input" accept="image/*" multiple class="w-full mb-6 text-sm text-zinc-600 file:mr-4 file:py-3 file:px-6 file:border-0 file:rounded-full file:bg-zinc-100 file:text-zinc-900 file:font-semibold cursor-pointer hover:file:bg-zinc-200 transition">
-            
-            <div class="mb-8">
-                <label class="block text-sm font-semibold text-zinc-900 mb-3">Chọn Size (Có thể chọn nhiều)</label>
-                <div id="upload-size-container" class="flex flex-wrap gap-2">
-                    <!-- Javascript sẽ tự động chèn các nút 36 -> 45 vào đây -->
+            <!-- Bước 1 & 2: Chọn Size và Thêm ảnh vào hàng chờ -->
+            <div class="bg-white p-5 sm:p-7 rounded-3xl border border-zinc-200 shadow-sm">
+                <div class="flex items-center justify-between mb-4">
+                    <h3 class="text-lg font-bold text-zinc-900">1. Thêm Ảnh Vào Hàng Chờ</h3>
+                    <span class="text-xs font-medium text-zinc-400">Có thể thêm nhiều size liên tiếp</span>
+                </div>
+
+                <!-- Chọn Size -->
+                <div class="mb-5">
+                    <div class="flex items-center justify-between mb-2.5">
+                        <label class="text-sm font-semibold text-zinc-700">Chọn Size cho nhóm ảnh sắp thêm:</label>
+                        <button id="clear-selected-sizes" type="button" class="text-xs font-semibold text-zinc-400 hover:text-zinc-800">Bỏ chọn size</button>
+                    </div>
+                    <div id="upload-size-container" class="flex flex-wrap gap-2">
+                        <!-- JS tự tạo nút 36 -> 45 -->
+                    </div>
+                </div>
+
+                <!-- Input File Ẩn -->
+                <input type="file" id="image-input" accept="image/*" multiple class="hidden">
+
+                <!-- Nút Chọn Ảnh Cho Size Đang Chọn -->
+                <button id="add-to-queue-btn" type="button" class="w-full py-4 px-5 rounded-2xl border-2 border-dashed border-zinc-300 bg-zinc-50 hover:bg-zinc-100 hover:border-zinc-400 transition flex flex-col items-center justify-center gap-1.5 cursor-pointer">
+                    <div class="flex items-center gap-2 text-zinc-900 font-bold text-base">
+                        <svg class="w-5 h-5 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M12 4v16m8-8H4"></path>
+                        </svg>
+                        <span id="add-queue-btn-text">Chọn ảnh để thêm vào hàng chờ</span>
+                    </div>
+                    <span class="text-xs text-zinc-500">Bấm chọn Size ở trên trước, sau đó bấm vào đây để chọn nhiều ảnh cùng lúc</span>
+                </button>
+            </div>
+
+            <!-- Danh Sách Hàng Chờ & Nút Tải Lên Đồng Loạt -->
+            <div class="bg-white p-5 sm:p-7 rounded-3xl border border-zinc-200 shadow-sm">
+                <div class="flex items-center justify-between mb-4">
+                    <div>
+                        <h3 class="text-lg font-bold text-zinc-900">2. Hàng Chờ Tải Lên</h3>
+                        <p id="queue-summary-text" class="text-xs text-zinc-500 mt-0.5">Chưa có ảnh nào trong hàng chờ.</p>
+                    </div>
+                    <button id="clear-queue-btn" type="button" class="hidden text-xs font-semibold text-red-600 bg-red-50 hover:bg-red-100 px-3 py-1.5 rounded-full transition">
+                        Xóa hàng chờ
+                    </button>
+                </div>
+
+                <!-- Danh sách các nhóm/ảnh trong hàng chờ -->
+                <div id="queue-list" class="space-y-3 mb-6">
+                    <div class="py-10 text-center text-zinc-400 text-sm bg-zinc-50 rounded-2xl border border-zinc-100">
+                        Hãy chọn Size và thêm ảnh ở bước 1.<br>Bạn có thể thêm nhiều Size khác nhau rồi tải lên cùng 1 lúc!
+                    </div>
+                </div>
+
+                <!-- Thanh tiến trình tổng -->
+                <div id="upload-progress-wrap" class="hidden mb-4">
+                    <div class="flex justify-between text-xs font-semibold text-zinc-700 mb-1.5">
+                        <span id="upload-progress-label">Đang tải lên...</span>
+                        <span id="upload-progress-percent">0%</span>
+                    </div>
+                    <div class="w-full h-2.5 bg-zinc-100 rounded-full overflow-hidden">
+                        <div id="upload-progress-bar" class="h-full bg-blue-600 rounded-full transition-all duration-300" style="width: 0%"></div>
+                    </div>
+                </div>
+
+                <!-- Nút Tải Lên Tất Cả -->
+                <button id="upload-all-btn" type="button" disabled class="w-full btn-solid py-4 text-[16px]">
+                    🚀 Tải tất cả hàng chờ lên hệ thống
+                </button>
+                <div id="upload-status" class="text-center text-sm mt-4 font-semibold min-h-[24px]"></div>
+            </div>
+        </div>
+
+        <!-- =======================================================
+             TAB 2: ALBUM ẢNH THEO SIZE ĐỂ QUẢN LÝ & XÓA (CHUẨN iOS)
+             ======================================================= -->
+        <div id="tab-panel-album" class="hidden animate-fade-in">
+            <div class="bg-white p-4 sm:p-7 rounded-3xl border border-zinc-200 shadow-sm">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-5">
+                    <div>
+                        <h3 class="text-lg font-bold text-zinc-900">Album Ảnh Theo Size</h3>
+                        <p id="album-count-text" class="text-xs text-zinc-500 mt-0.5">Đang tải dữ liệu kho...</p>
+                    </div>
+                    <div id="delete-status" class="text-xs font-semibold text-green-600 min-h-[18px]"></div>
+                </div>
+                
+                <!-- Bộ Lọc Size (Đã sửa lỗi bị cắt nút trên điện thoại: dùng flex-wrap gọn gàng) -->
+                <div class="mb-5 pb-4 border-b border-zinc-100">
+                    <div id="admin-filter-container" class="flex flex-wrap gap-2 justify-start">
+                        <!-- JS tự chèn nút lọc 36 -> 45 kèm số lượng mỗi size -->
+                    </div>
+                </div>
+
+                <!-- Lưới Sản Phẩm Admin (KHÔNG dùng max-h overflow-y-auto, dùng ios-safe-grid để không bao giờ bị đè ảnh trên iOS) -->
+                <div id="admin-product-list" class="ios-safe-grid">
+                    <!-- JS chèn ảnh vào đây -->
                 </div>
             </div>
-
-            <button id="upload-btn" class="w-full btn-solid py-4 text-[16px]">Tải ảnh lên hệ thống</button>
-            <div id="upload-status" class="text-center text-sm mt-5 font-semibold transition-all h-6"></div>
         </div>
 
-        <!-- Khu vực Quản Lý & Xóa -->
-        <div class="bg-white p-6 md:p-8 rounded-3xl border border-zinc-200 shadow-sm">
-            <h3 class="text-lg font-bold text-zinc-900 mb-5 text-center">Quản Lý Kho Hàng</h3>
-            
-            <!-- Bộ Lọc Size để tìm xóa -->
-            <div class="mb-6 flex overflow-x-auto gap-2 pb-2 justify-center no-scrollbar" id="admin-filter-container">
-                <!-- JS tự chèn nút lọc -->
-            </div>
-
-            <!-- Lưới Sản Phẩm Admin -->
-            <div id="admin-product-list" class="grid grid-cols-2 md:grid-cols-4 gap-4 max-h-[70vh] overflow-y-auto p-2">
-                <!-- JS chèn ảnh vào đây -->
-            </div>
-            <div id="delete-status" class="text-center text-sm mt-4 font-semibold text-red-600 h-6"></div>
-        </div>
     </div>
 
-    <!-- Khung Báo Lỗi / Xác Nhận -->
+    <!-- Modal Báo Lỗi / Thông Báo -->
     <div id="custom-alert-modal" class="fixed inset-0 z-[90] hidden bg-black/60 backdrop-blur-sm flex items-center justify-center p-4">
-        <div class="bg-white p-6 md:p-8 rounded-3xl shadow-2xl max-w-sm w-full text-center animate-fade-in">
+        <div class="bg-white p-6 sm:p-8 rounded-3xl shadow-2xl max-w-sm w-full text-center animate-fade-in">
             <h3 class="text-lg font-bold text-zinc-900 mb-2">Thông báo</h3>
-            <p id="custom-alert-msg" class="text-zinc-500 text-sm mb-6">Nội dung thông báo</p>
-            <button id="custom-alert-ok" class="w-full btn-solid py-3">Đã hiểu</button>
+            <p id="custom-alert-msg" class="text-zinc-500 text-sm mb-6 leading-relaxed">Nội dung thông báo</p>
+            <button id="custom-alert-ok" type="button" class="w-full btn-solid py-3">Đã hiểu</button>
         </div>
     </div>
 
+    <!-- Modal Xác Nhận Xóa -->
     <div id="custom-confirm-modal" class="fixed inset-0 z-[90] hidden bg-black/60 backdrop-blur-sm flex items-center justify-center p-4">
-        <div class="bg-white p-6 md:p-8 rounded-3xl shadow-2xl max-w-sm w-full text-center animate-fade-in">
+        <div class="bg-white p-6 sm:p-8 rounded-3xl shadow-2xl max-w-sm w-full text-center animate-fade-in">
             <h3 class="text-lg font-bold text-red-600 mb-2">Xác nhận xóa</h3>
-            <p id="custom-confirm-msg" class="text-zinc-500 text-sm mb-6">Bạn có chắc chắn muốn thực hiện?</p>
+            <p id="custom-confirm-msg" class="text-zinc-500 text-sm mb-6 leading-relaxed">Bạn có chắc chắn muốn thực hiện?</p>
             <div class="flex gap-3">
-                <button id="custom-confirm-cancel" class="flex-1 btn-outline py-3">Hủy</button>
-                <button id="custom-confirm-ok" class="flex-1 bg-red-600 text-white font-bold rounded-full py-3 hover:bg-red-700 transition">Xóa ngay</button>
+                <button id="custom-confirm-cancel" type="button" class="flex-1 btn-outline py-3">Hủy</button>
+                <button id="custom-confirm-ok" type="button" class="flex-1 bg-red-600 text-white font-bold rounded-full py-3 hover:bg-red-700 transition cursor-pointer">Xóa ngay</button>
             </div>
         </div>
     </div>
 
     <script type="module">
         import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
-        import { getFirestore, collection, addDoc, getDocs, deleteDoc, doc, setDoc, getDoc, serverTimestamp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+        import { 
+            getFirestore, collection, addDoc, deleteDoc, doc, setDoc, getDoc, 
+            onSnapshot, serverTimestamp 
+        } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
 
-        // Firebase Config
+        // ==========================================
+        // CẤU HÌNH FIREBASE & IMAGEKIT
+        // ==========================================
         const firebaseConfig = {
             apiKey: "AIzaSyBdv7KLbOSlQSlMFJkjcHXyH4fISUlQPeU",
             authDomain: "catalog-39ca0.firebaseapp.com",
@@ -167,45 +358,80 @@
         const app = initializeApp(firebaseConfig);
         const db = getFirestore(app);
         
-        // ImageKit API Config
         const IK_PRIVATE_KEY = "private_R/QQ/6eXtl+XkpN60ArXfztLHL8="; 
         const IK_UPLOAD_ENDPOINT = "https://upload.imagekit.io/api/v1/files/upload";
         const IK_DELETE_ENDPOINT = "https://api.imagekit.io/v1/files/";
         const IK_AUTH = btoa(IK_PRIVATE_KEY + ":");
 
+        // ==========================================
+        // TRẠNG THÁI ỨNG DỤNG (STATE)
+        // ==========================================
         const SIZES = [36, 37, 38, 39, 40, 41, 42, 43, 44, 45];
-        let shoesData = [];
-        let currentAdminFilter = 36; // Mặc định hiển thị size 36
+        let shoesData = [];                 // Dữ liệu giày đồng bộ real-time từ Firestore
+        let deletingIds = new Set();        // Theo dõi các ID đang xóa để không bao giờ hiện lại
+        let unsubscribeShoes = null;        // Hủy lắng nghe nếu cần
+        let currentAdminFilter = 36;        // Size đang lọc ở Tab Album
+        let uploadQueue = [];               // Hàng chờ: { id, file, previewUrl, sizes: [...], status: 'pending'|'uploading'|'done'|'error' }
+        let isUploadingQueue = false;       // Chặn thao tác khi đang tải hàng chờ
 
-        // DOM Elements
+        // ==========================================
+        // DOM ELEMENTS
+        // ==========================================
         const passwordModal = document.getElementById('password-modal');
         const passInput = document.getElementById('pass-input');
         const submitPassBtn = document.getElementById('submit-pass-btn');
         const passError = document.getElementById('pass-error');
         const adminSection = document.getElementById('admin-section');
-        
-        const uploadSizeContainer = document.getElementById('upload-size-container');
-        const adminFilterContainer = document.getElementById('admin-filter-container');
-        const adminProductList = document.getElementById('admin-product-list');
-        
-        const imageInput = document.getElementById('image-input');
-        const uploadBtn = document.getElementById('upload-btn');
-        const uploadStatus = document.getElementById('upload-status');
-        const deleteStatus = document.getElementById('delete-status');
 
-        // Khai báo phần tử cài đặt thông báo
+        // Tabs
+        const tabBtnUpload = document.getElementById('tab-btn-upload');
+        const tabBtnAlbum = document.getElementById('tab-btn-album');
+        const tabPanelUpload = document.getElementById('tab-panel-upload');
+        const tabPanelAlbum = document.getElementById('tab-panel-album');
+        const queueBadge = document.getElementById('queue-badge');
+        const totalShoesBadge = document.getElementById('total-shoes-badge');
+
+        // Hẹn giờ thông báo
+        const toggleAnnounceBtn = document.getElementById('toggle-announce-btn');
+        const closeAnnouncePanel = document.getElementById('close-announce-panel');
+        const announcePanel = document.getElementById('announce-panel');
         const announceTimeInput = document.getElementById('announce-time');
         const saveAnnounceBtn = document.getElementById('save-announce-btn');
         const clearAnnounceBtn = document.getElementById('clear-announce-btn');
         const announceStatus = document.getElementById('announce-status');
 
+        // Tab Upload & Hàng chờ
+        const uploadSizeContainer = document.getElementById('upload-size-container');
+        const clearSelectedSizesBtn = document.getElementById('clear-selected-sizes');
+        const imageInput = document.getElementById('image-input');
+        const addToQueueBtn = document.getElementById('add-to-queue-btn');
+        const addQueueBtnText = document.getElementById('add-queue-btn-text');
+        const queueSummaryText = document.getElementById('queue-summary-text');
+        const clearQueueBtn = document.getElementById('clear-queue-btn');
+        const queueList = document.getElementById('queue-list');
+        const uploadAllBtn = document.getElementById('upload-all-btn');
+        const uploadStatus = document.getElementById('upload-status');
+        const uploadProgressWrap = document.getElementById('upload-progress-wrap');
+        const uploadProgressLabel = document.getElementById('upload-progress-label');
+        const uploadProgressPercent = document.getElementById('upload-progress-percent');
+        const uploadProgressBar = document.getElementById('upload-progress-bar');
+
+        // Tab Album & Xóa
+        const adminFilterContainer = document.getElementById('admin-filter-container');
+        const adminProductList = document.getElementById('admin-product-list');
+        const albumCountText = document.getElementById('album-count-text');
+        const deleteStatus = document.getElementById('delete-status');
+
+        // Modals
         const customAlertModal = document.getElementById('custom-alert-modal');
         const customAlertMsg = document.getElementById('custom-alert-msg');
         const customConfirmModal = document.getElementById('custom-confirm-modal');
         const customConfirmMsg = document.getElementById('custom-confirm-msg');
         let confirmActionCallback = null;
 
-        // Custom Modals Logic
+        // ==========================================
+        // HÀM HIỂN THỊ MODAL TÙY CHỈNH
+        // ==========================================
         function showAlert(message) {
             customAlertMsg.innerText = message;
             customAlertModal.classList.remove('hidden');
@@ -220,21 +446,73 @@
         document.getElementById('custom-confirm-cancel').onclick = () => customConfirmModal.classList.add('hidden');
         document.getElementById('custom-confirm-ok').onclick = () => {
             customConfirmModal.classList.add('hidden');
-            if(confirmActionCallback) confirmActionCallback();
+            if (confirmActionCallback) confirmActionCallback();
         };
 
+        // ==========================================
+        // CHUYỂN ĐỔI 2 TAB RIÊNG BIỆT
+        // ==========================================
+        function switchTab(tabName) {
+            if (tabName === 'upload') {
+                tabBtnUpload.classList.add('active');
+                tabBtnAlbum.classList.remove('active');
+                tabPanelUpload.classList.remove('hidden');
+                tabPanelAlbum.classList.add('hidden');
+            } else {
+                tabBtnAlbum.classList.add('active');
+                tabBtnUpload.classList.remove('active');
+                tabPanelAlbum.classList.remove('hidden');
+                tabPanelUpload.classList.add('hidden');
+                // Đảm bảo vẽ lại lưới sạch sẽ khi chuyển sang tab Album trên iOS
+                renderAdminList();
+            }
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+        tabBtnUpload.onclick = () => switchTab('upload');
+        tabBtnAlbum.onclick = () => switchTab('album');
+
+        // Bật/Tắt khung Hẹn giờ
+        toggleAnnounceBtn.onclick = () => announcePanel.classList.toggle('hidden');
+        closeAnnouncePanel.onclick = () => announcePanel.classList.add('hidden');
+
+        // ==========================================
+        // KHỞI TẠO CÁC NÚT SIZE (CHO CẢ 2 TAB)
+        // ==========================================
+        function updateAddQueueButtonLabel() {
+            const selected = getSelectedUploadSizes();
+            if (selected.length === 0) {
+                addQueueBtnText.innerText = "Chọn ảnh để thêm vào hàng chờ";
+            } else {
+                addQueueBtnText.innerText = `Chọn ảnh cho Size: ${selected.join(', ')}`;
+            }
+        }
+
+        function getSelectedUploadSizes() {
+            return Array.from(document.querySelectorAll('.upload-size-btn.active'))
+                .map(btn => parseInt(btn.dataset.size, 10))
+                .sort((a, b) => a - b);
+        }
+
         SIZES.forEach(size => {
+            // Nút chọn size ở Tab Up Ảnh
             const upBtn = document.createElement('button');
+            upBtn.type = 'button';
             upBtn.className = 'tag-btn upload-size-btn';
             upBtn.innerText = size;
             upBtn.dataset.size = size;
-            upBtn.onclick = () => upBtn.classList.toggle('active');
+            upBtn.onclick = () => {
+                if (isUploadingQueue) return;
+                upBtn.classList.toggle('active');
+                updateAddQueueButtonLabel();
+            };
             uploadSizeContainer.appendChild(upBtn);
 
+            // Nút lọc size ở Tab Album
             const filBtn = document.createElement('button');
+            filBtn.type = 'button';
             filBtn.className = `tag-btn filter-size-btn ${size === currentAdminFilter ? 'active' : ''}`;
-            filBtn.innerText = size;
             filBtn.dataset.size = size;
+            filBtn.innerHTML = `<span>${size}</span> <span class="size-count text-[11px] opacity-70 ml-0.5">(0)</span>`;
             filBtn.onclick = () => {
                 document.querySelectorAll('.filter-size-btn').forEach(b => b.classList.remove('active'));
                 filBtn.classList.add('active');
@@ -244,52 +522,190 @@
             adminFilterContainer.appendChild(filBtn);
         });
 
-        // Tải thông báo hiện tại
-        async function fetchAnnounceSetting() {
-            try {
-                const docRef = doc(db, "settings", "announcement");
-                const docSnap = await getDoc(docRef);
-                if (docSnap.exists() && docSnap.data().targetTime) {
-                    announceTimeInput.value = docSnap.data().targetTime;
-                }
-            } catch(e) { console.log("Lỗi tải cài đặt thông báo."); }
-        }
-
-        saveAnnounceBtn.onclick = async () => {
-            if(!announceTimeInput.value) { showAlert("Vui lòng chọn ngày giờ."); return; }
-            try {
-                saveAnnounceBtn.disabled = true; saveAnnounceBtn.innerText = "Đang lưu...";
-                await setDoc(doc(db, "settings", "announcement"), {
-                    targetTime: announceTimeInput.value
-                }, { merge: true });
-                announceStatus.innerText = "Đã lưu! Khách hàng sẽ thấy thanh thông báo.";
-                setTimeout(() => { announceStatus.innerText = ""; }, 4000);
-            } catch(e) { showAlert("Lỗi: " + e.message); }
-            finally { saveAnnounceBtn.disabled = false; saveAnnounceBtn.innerText = "Lưu thông báo"; }
+        clearSelectedSizesBtn.onclick = () => {
+            if (isUploadingQueue) return;
+            document.querySelectorAll('.upload-size-btn.active').forEach(b => b.classList.remove('active'));
+            updateAddQueueButtonLabel();
         };
 
-        clearAnnounceBtn.onclick = async () => {
-            try {
-                clearAnnounceBtn.disabled = true; clearAnnounceBtn.innerText = "Đang tắt...";
-                await setDoc(doc(db, "settings", "announcement"), { targetTime: "" }, { merge: true });
-                announceTimeInput.value = "";
-                announceStatus.innerText = "Đã tắt thành công! Thanh thông báo đã bị gỡ.";
-                setTimeout(() => { announceStatus.innerText = ""; }, 4000);
-            } catch(e) { showAlert("Lỗi: " + e.message); }
-            finally { clearAnnounceBtn.disabled = false; clearAnnounceBtn.innerText = "Tắt thông báo"; }
+        // ==========================================
+        // LOGIC HÀNG CHỜ (UPLOAD QUEUE)
+        // ==========================================
+        addToQueueBtn.onclick = () => {
+            if (isUploadingQueue) return;
+            const selectedSizes = getSelectedUploadSizes();
+            if (selectedSizes.length === 0) {
+                showAlert("⚠️ Vui lòng bấm chọn ít nhất 1 Size giày trước khi chọn ảnh.");
+                return;
+            }
+            imageInput.click();
         };
 
-        function checkPass() {
-            if (passInput.value === '3119') {
-                passwordModal.classList.add('hidden');
-                adminSection.classList.remove('hidden');
-                fetchShoes();
-                fetchAnnounceSetting(); // Gọi cài đặt giờ khi vào Admin
-            } else { passError.classList.remove('hidden'); }
-        }
-        submitPassBtn.onclick = checkPass;
-        passInput.addEventListener('keypress', (e) => { if(e.key === 'Enter') checkPass(); });
+        imageInput.onchange = (e) => {
+            const files = Array.from(e.target.files || []);
+            if (files.length === 0) return;
 
+            const selectedSizes = getSelectedUploadSizes();
+            if (selectedSizes.length === 0) {
+                showAlert("⚠️ Vui lòng chọn Size trước.");
+                imageInput.value = '';
+                return;
+            }
+
+            // Đưa từng ảnh vào hàng chờ kèm theo danh sách Size đã chọn
+            files.forEach((file) => {
+                const previewUrl = URL.createObjectURL(file);
+                uploadQueue.push({
+                    id: 'q_' + Date.now() + '_' + Math.random().toString(36).slice(2, 8),
+                    file: file,
+                    previewUrl: previewUrl,
+                    sizes: [...selectedSizes],
+                    status: 'pending' // pending | uploading | done | error
+                });
+            });
+
+            // Reset input file và bỏ chọn size để người dùng chọn size tiếp theo nhanh chóng
+            imageInput.value = '';
+            document.querySelectorAll('.upload-size-btn.active').forEach(b => b.classList.remove('active'));
+            updateAddQueueButtonLabel();
+            renderQueue();
+        };
+
+        clearQueueBtn.onclick = () => {
+            if (isUploadingQueue) return;
+            showConfirm("Xóa toàn bộ ảnh đang chờ trong danh sách hàng chờ?", () => {
+                uploadQueue.forEach(item => {
+                    try { URL.revokeObjectURL(item.previewUrl); } catch (_) {}
+                });
+                uploadQueue = [];
+                uploadStatus.innerHTML = '';
+                uploadProgressWrap.classList.add('hidden');
+                renderQueue();
+            });
+        };
+
+        function removeQueueItem(id) {
+            if (isUploadingQueue) return;
+            const idx = uploadQueue.findIndex(item => item.id === id);
+            if (idx !== -1) {
+                try { URL.revokeObjectURL(uploadQueue[idx].previewUrl); } catch (_) {}
+                uploadQueue.splice(idx, 1);
+                renderQueue();
+            }
+        }
+
+        function renderQueue() {
+            const pendingCount = uploadQueue.filter(i => i.status === 'pending' || i.status === 'error').length;
+            const totalCount = uploadQueue.length;
+
+            // Cập nhật badge trên Tab
+            if (totalCount > 0) {
+                queueBadge.innerText = totalCount;
+                queueBadge.classList.remove('hidden');
+                clearQueueBtn.classList.remove('hidden');
+            } else {
+                queueBadge.classList.add('hidden');
+                clearQueueBtn.classList.add('hidden');
+            }
+
+            if (totalCount === 0) {
+                queueSummaryText.innerText = "Chưa có ảnh nào trong hàng chờ.";
+                queueList.innerHTML = `
+                    <div class="py-10 text-center text-zinc-400 text-sm bg-zinc-50 rounded-2xl border border-zinc-100 px-4">
+                        Hãy chọn Size và thêm ảnh ở bước 1.<br>Bạn có thể chọn Size 36 → thêm ảnh, rồi chọn Size 37 → thêm ảnh... sau đó tải lên cùng 1 lúc!
+                    </div>
+                `;
+                uploadAllBtn.disabled = true;
+                uploadAllBtn.innerText = "🚀 Tải tất cả hàng chờ lên hệ thống";
+                return;
+            }
+
+            // Gom nhóm theo chuỗi size để hiển thị rõ ràng và dễ kiểm tra
+            const groups = {};
+            uploadQueue.forEach(item => {
+                const key = item.sizes.join(', ');
+                if (!groups[key]) groups[key] = [];
+                groups[key].push(item);
+            });
+
+            const groupCount = Object.keys(groups).length;
+            queueSummaryText.innerText = `Đang có ${totalCount} ảnh thuộc ${groupCount} nhóm size sẵn sàng tải lên.`;
+
+            uploadAllBtn.disabled = isUploadingQueue || pendingCount === 0;
+            if (!isUploadingQueue) {
+                uploadAllBtn.innerText = pendingCount > 0 
+                    ? `🚀 Tải đồng loạt ${pendingCount} ảnh lên hệ thống`
+                    : `✅ Đã tải xong tất cả`;
+            }
+
+            queueList.innerHTML = '';
+            Object.entries(groups).forEach(([sizeLabel, items]) => {
+                const groupBox = document.createElement('div');
+                groupBox.className = 'p-3.5 rounded-2xl bg-zinc-50 border border-zinc-200/80';
+
+                const header = document.createElement('div');
+                header.className = 'flex items-center justify-between mb-3';
+                header.innerHTML = `
+                    <div class="flex items-center gap-2">
+                        <span class="bg-zinc-900 text-white text-xs font-bold px-2.5 py-1 rounded-lg">Size ${sizeLabel}</span>
+                        <span class="text-xs font-semibold text-zinc-500">${items.length} ảnh</span>
+                    </div>
+                `;
+                groupBox.appendChild(header);
+
+                const grid = document.createElement('div');
+                grid.className = 'grid grid-cols-3 sm:grid-cols-5 gap-2.5';
+
+                items.forEach(item => {
+                    const card = document.createElement('div');
+                    card.className = 'ios-safe-card bg-white';
+
+                    let statusOverlay = '';
+                    if (item.status === 'uploading') {
+                        statusOverlay = `
+                            <div class="absolute inset-0 bg-black/55 flex items-center justify-center z-10">
+                                <svg class="w-6 h-6 text-white animate-spin" fill="none" viewBox="0 0 24 24">
+                                    <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+                                    <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
+                                </svg>
+                            </div>`;
+                    } else if (item.status === 'done') {
+                        statusOverlay = `
+                            <div class="absolute inset-0 bg-green-600/40 flex items-center justify-center z-10">
+                                <span class="bg-green-600 text-white rounded-full p-1 shadow">
+                                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7"></path></svg>
+                                </span>
+                            </div>`;
+                    } else if (item.status === 'error') {
+                        statusOverlay = `
+                            <div class="absolute inset-0 bg-red-600/50 flex items-center justify-center z-10">
+                                <span class="text-white text-[11px] font-bold bg-red-600 px-2 py-0.5 rounded-full">Lỗi</span>
+                            </div>`;
+                    }
+
+                    card.innerHTML = `
+                        <div class="ios-square-box">
+                            <img src="${item.previewUrl}" alt="Preview">
+                            ${statusOverlay}
+                            ${(!isUploadingQueue && item.status !== 'done') ? `
+                                <button type="button" class="remove-q-btn absolute top-1.5 right-1.5 w-7 h-7 bg-black/70 text-white rounded-full flex items-center justify-center text-xs font-bold z-20 hover:bg-red-600 transition" title="Bỏ ảnh này">✕</button>
+                            ` : ''}
+                        </div>
+                    `;
+
+                    const rmBtn = card.querySelector('.remove-q-btn');
+                    if (rmBtn) {
+                        rmBtn.onclick = () => removeQueueItem(item.id);
+                    }
+                    grid.appendChild(card);
+                });
+
+                groupBox.appendChild(grid);
+                queueList.appendChild(groupBox);
+            });
+        }
+
+        // Nén ảnh trước khi gửi lên ImageKit để nhanh và nhẹ cho điện thoại
         function compressImage(file, maxWidth = 1200, quality = 0.8) {
             return new Promise((resolve) => {
                 const reader = new FileReader();
@@ -299,12 +715,18 @@
                     img.src = event.target.result;
                     img.onload = () => {
                         let width = img.width, height = img.height;
-                        if (width > maxWidth) { height = Math.round((height * maxWidth) / width); width = maxWidth; }
+                        if (width > maxWidth) {
+                            height = Math.round((height * maxWidth) / width);
+                            width = maxWidth;
+                        }
                         const canvas = document.createElement('canvas');
-                        canvas.width = width; canvas.height = height;
+                        canvas.width = width;
+                        canvas.height = height;
                         const ctx = canvas.getContext('2d');
                         ctx.drawImage(img, 0, 0, width, height);
-                        canvas.toBlob((blob) => { resolve(blob ? blob : file); }, 'image/jpeg', quality);
+                        canvas.toBlob((blob) => {
+                            resolve(blob ? blob : file);
+                        }, 'image/jpeg', quality);
                     };
                     img.onerror = () => resolve(file);
                 };
@@ -315,120 +737,317 @@
         async function uploadFileToImageKit(file) {
             const formData = new FormData();
             formData.append("file", file);
-            formData.append("fileName", "shoe-" + Date.now() + ".jpg");
+            formData.append("fileName", "shoe-" + Date.now() + "-" + Math.floor(Math.random() * 1000) + ".jpg");
             formData.append("folder", "/tiemgiay"); 
-            const response = await fetch(IK_UPLOAD_ENDPOINT, { method: "POST", headers: { "Authorization": "Basic " + IK_AUTH }, body: formData });
+            const response = await fetch(IK_UPLOAD_ENDPOINT, {
+                method: "POST",
+                headers: { "Authorization": "Basic " + IK_AUTH },
+                body: formData
+            });
             if (!response.ok) throw new Error("Lỗi tải lên ImageKit");
             return await response.json();
         }
 
-        async function deleteFileFromImageKit(fileId) {
-            if (!fileId) return;
-            try { await fetch(IK_DELETE_ENDPOINT + fileId, { method: "DELETE", headers: { "Authorization": "Basic " + IK_AUTH } }); } 
-            catch(e) { console.log("ImageKit chặn xóa trình duyệt, bỏ qua..."); }
-        }
+        // Tải đồng loạt hàng chờ (chạy song song theo luồng tối đa 3 ảnh/lượt để vừa nhanh vừa ổn định trên 4G/iOS)
+        uploadAllBtn.onclick = async () => {
+            const itemsToUpload = uploadQueue.filter(i => i.status === 'pending' || i.status === 'error');
+            if (itemsToUpload.length === 0 || isUploadingQueue) return;
 
-        uploadBtn.onclick = async () => {
-            const files = imageInput.files;
-            if (files.length === 0) { showAlert("⚠️ Bạn chưa chọn hình ảnh."); return; }
+            isUploadingQueue = true;
+            uploadAllBtn.disabled = true;
+            addToQueueBtn.disabled = true;
+            clearQueueBtn.classList.add('hidden');
+            uploadProgressWrap.classList.remove('hidden');
 
-            const activeSizeBtns = document.querySelectorAll('.upload-size-btn.active');
-            if (activeSizeBtns.length === 0) { showAlert("⚠️ Vui lòng bấm chọn ít nhất 1 Size."); return; }
-            
-            const selectedSizes = Array.from(activeSizeBtns).map(btn => parseInt(btn.dataset.size));
-
-            uploadBtn.disabled = true;
-            uploadBtn.classList.replace('bg-[#18181B]', 'bg-zinc-400');
+            let completed = 0;
             let successCount = 0;
-            
-            for (let i = 0; i < files.length; i++) {
-                uploadBtn.innerText = `Đang xử lý ảnh ${i + 1}/${files.length}...`;
-                uploadStatus.innerHTML = `<span class="text-blue-600 animate-pulse">⏳ Không tắt trang web lúc này...</span>`;
-                
-                try {
-                    const compressedBlob = await compressImage(files[i]);
-                    const ikData = await uploadFileToImageKit(compressedBlob);
-                    
-                    await addDoc(collection(db, "shoes"), {
-                        imageUrl: ikData.url,
-                        imageKitFileId: ikData.fileId,
-                        sizes: selectedSizes,
-                        createdAt: serverTimestamp() 
-                    });
-                    successCount++;
-                } catch (err) { console.error("Lỗi:", err); }
+            let failCount = 0;
+            const total = itemsToUpload.length;
+
+            const updateProgress = () => {
+                const pct = Math.round((completed / total) * 100);
+                uploadProgressLabel.innerText = `Đang tải lên ${completed}/${total} ảnh... (Không tắt trình duyệt)`;
+                uploadProgressPercent.innerText = `${pct}%`;
+                uploadProgressBar.style.width = `${pct}%`;
+                uploadAllBtn.innerText = `⏳ Đang xử lý ${completed}/${total}...`;
+            };
+            updateProgress();
+
+            // Worker pool xử lý song song 3 ảnh cùng lúc
+            const CONCURRENCY = 3;
+            let currentIndex = 0;
+
+            async function worker() {
+                while (currentIndex < itemsToUpload.length) {
+                    const myIdx = currentIndex++;
+                    const item = itemsToUpload[myIdx];
+                    item.status = 'uploading';
+                    renderQueue();
+
+                    try {
+                        const compressedBlob = await compressImage(item.file);
+                        const ikData = await uploadFileToImageKit(compressedBlob);
+
+                        await addDoc(collection(db, "shoes"), {
+                            imageUrl: ikData.url,
+                            imageKitFileId: ikData.fileId,
+                            sizes: item.sizes,
+                            createdAt: serverTimestamp()
+                        });
+
+                        item.status = 'done';
+                        successCount++;
+                    } catch (err) {
+                        console.error("Lỗi upload ảnh:", err);
+                        item.status = 'error';
+                        failCount++;
+                    } finally {
+                        completed++;
+                        updateProgress();
+                        renderQueue();
+                    }
+                }
             }
 
-            uploadStatus.innerHTML = `<span class="text-green-600">✅ Xong! Đã đăng ${successCount}/${files.length} đôi.</span>`;
-            
-            imageInput.value = '';
-            document.querySelectorAll('.upload-size-btn.active').forEach(b => b.classList.remove('active'));
-            
-            await fetchShoes();
+            const workers = [];
+            for (let w = 0; w < Math.min(CONCURRENCY, itemsToUpload.length); w++) {
+                workers.push(worker());
+            }
+            await Promise.all(workers);
 
-            setTimeout(() => { 
-                uploadBtn.disabled = false; 
-                uploadBtn.classList.replace('bg-zinc-400', 'bg-[#18181B]');
-                uploadBtn.innerText = `Tải ảnh lên hệ thống`;
-                uploadStatus.innerHTML = ""; 
-            }, 3000);
+            isUploadingQueue = false;
+            addToQueueBtn.disabled = false;
+
+            if (failCount === 0) {
+                uploadStatus.innerHTML = `<span class="text-green-600">✅ Hoàn tất! Đã đăng thành công ${successCount}/${total} đôi giày.</span>`;
+                // Tự dọn dẹp các ảnh đã tải xong sau 2.5 giây để sẵn sàng cho đợt mới
+                setTimeout(() => {
+                    uploadQueue.forEach(item => {
+                        if (item.status === 'done') {
+                            try { URL.revokeObjectURL(item.previewUrl); } catch (_) {}
+                        }
+                    });
+                    uploadQueue = uploadQueue.filter(item => item.status !== 'done');
+                    uploadProgressWrap.classList.add('hidden');
+                    renderQueue();
+                }, 2500);
+            } else {
+                uploadStatus.innerHTML = `<span class="text-amber-600">⚠️ Đã đăng ${successCount} đôi, có ${failCount} ảnh bị lỗi. Bạn có thể bấm tải lại các ảnh lỗi.</span>`;
+                renderQueue();
+            }
         };
 
-        async function fetchShoes() {
-            try {
-                shoesData = [];
-                const querySnapshot = await getDocs(collection(db, "shoes"));
-                querySnapshot.forEach((doc) => { shoesData.push({ id: doc.id, ...doc.data() }); });
-                
-                shoesData.sort((a, b) => {
-                    const timeA = a.createdAt && a.createdAt.toMillis ? a.createdAt.toMillis() : 0;
-                    const timeB = b.createdAt && b.createdAt.toMillis ? b.createdAt.toMillis() : 0;
+        // ==========================================
+        // ĐỒNG BỘ REAL-TIME FIRESTORE (SỬA LỖI ẢNH XÓA HIỆN LẠI)
+        // ==========================================
+        function startRealtimeShoesListener() {
+            if (unsubscribeShoes) unsubscribeShoes();
+
+            unsubscribeShoes = onSnapshot(collection(db, "shoes"), (snapshot) => {
+                const freshList = [];
+                snapshot.forEach((docSnap) => {
+                    // Bỏ qua các ảnh đang trong quá trình xóa cục bộ để tránh nhấp nháy/hiện lại
+                    if (!deletingIds.has(docSnap.id)) {
+                        freshList.push({ id: docSnap.id, ...docSnap.data() });
+                    }
+                });
+
+                // Sắp xếp mới nhất lên đầu
+                freshList.sort((a, b) => {
+                    const timeA = a.createdAt && a.createdAt.toMillis ? a.createdAt.toMillis() : Date.now();
+                    const timeB = b.createdAt && b.createdAt.toMillis ? b.createdAt.toMillis() : Date.now();
                     return timeB - timeA;
                 });
+
+                shoesData = freshList;
+                totalShoesBadge.innerText = shoesData.length;
+                updateSizeFilterCounts();
                 renderAdminList();
-            } catch (error) { console.error(error); }
+            }, (error) => {
+                console.error("Lỗi đồng bộ dữ liệu:", error);
+                showAlert("Lỗi kết nối dữ liệu kho: " + error.message);
+            });
         }
 
+        // Cập nhật số lượng giày trên từng nút size ở Tab Album
+        function updateSizeFilterCounts() {
+            document.querySelectorAll('.filter-size-btn').forEach(btn => {
+                const sizeNum = parseInt(btn.dataset.size, 10);
+                const count = shoesData.filter(s => Array.isArray(s.sizes) && s.sizes.includes(sizeNum)).length;
+                const countSpan = btn.querySelector('.size-count');
+                if (countSpan) countSpan.innerText = `(${count})`;
+            });
+        }
+
+        async function deleteFileFromImageKit(fileId) {
+            if (!fileId) return;
+            try {
+                await fetch(IK_DELETE_ENDPOINT + fileId, {
+                    method: "DELETE",
+                    headers: { "Authorization": "Basic " + IK_AUTH }
+                });
+            } catch (e) {
+                console.log("ImageKit bỏ qua xóa từ trình duyệt (CORS), tiếp tục xóa Firestore.");
+            }
+        }
+
+        // Hiển thị lưới ảnh ở Tab Album & Xóa (Tối ưu tuyệt đối cho iOS Safari)
         function renderAdminList() {
             adminProductList.innerHTML = '';
-            const filteredShoes = shoesData.filter(shoe => shoe.sizes && shoe.sizes.includes(currentAdminFilter));
+            const filteredShoes = shoesData.filter(
+                shoe => Array.isArray(shoe.sizes) && shoe.sizes.includes(currentAdminFilter) && !deletingIds.has(shoe.id)
+            );
 
-            if(filteredShoes.length === 0) {
-                adminProductList.innerHTML = '<div class="col-span-full py-10 text-center text-zinc-400 text-sm">Kho trống ở size này.</div>';
+            albumCountText.innerText = `Size ${currentAdminFilter}: ${filteredShoes.length} đôi (Tổng kho: ${shoesData.length} đôi)`;
+
+            if (filteredShoes.length === 0) {
+                adminProductList.innerHTML = `
+                    <div class="col-span-full py-12 text-center text-zinc-400 text-sm bg-zinc-50 rounded-2xl border border-zinc-100">
+                        Kho hiện đang trống ở Size ${currentAdminFilter}.
+                    </div>
+                `;
                 return;
             }
 
+            const fragment = document.createDocumentFragment();
+
             filteredShoes.forEach(shoe => {
                 const item = document.createElement('div');
-                item.className = 'relative group aspect-square bg-zinc-100 rounded-2xl overflow-hidden border border-zinc-200';
-                
+                item.className = 'ios-safe-card shadow-sm';
+                item.dataset.id = shoe.id;
+
+                const sizeBadges = Array.isArray(shoe.sizes) ? shoe.sizes.join(', ') : '';
+
                 item.innerHTML = `
-                    <img src="${shoe.imageUrl}?tr=w-300,h-300,fo-auto" class="w-full h-full object-cover">
-                    <div class="absolute inset-0 bg-black/20 opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none"></div>
-                    <button class="delete-btn absolute top-2 right-2 bg-white text-red-600 p-2 rounded-full shadow-md hover:bg-red-50 transition z-10" title="Xóa">
-                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"></path></svg>
-                    </button>
+                    <div class="ios-square-box">
+                        <img src="${shoe.imageUrl}?tr=w-400,h-400,fo-auto" loading="lazy" decoding="async" alt="Giày size ${sizeBadges}">
+                        
+                        <!-- Hiển thị các size của đôi giày ở góc dưới trái -->
+                        <div class="absolute bottom-2 left-2 bg-black/65 backdrop-blur-sm text-white text-[11px] font-bold px-2 py-0.5 rounded-md z-10 max-w-[75%] truncate">
+                            Sz: ${sizeBadges}
+                        </div>
+
+                        <!-- Nút xóa lớn, dễ bấm trên điện thoại -->
+                        <button type="button" class="delete-btn absolute top-2 right-2 w-9 h-9 bg-white/95 text-red-600 rounded-full shadow-md flex items-center justify-center hover:bg-red-50 active:scale-95 transition z-20" title="Xóa đôi này">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"></path>
+                            </svg>
+                        </button>
+                    </div>
                 `;
 
                 const delBtn = item.querySelector('.delete-btn');
                 delBtn.onclick = () => {
-                    showConfirm("Bạn có chắc chắn muốn xóa đôi giày này khỏi hệ thống?", async () => {
+                    showConfirm(`Bạn có chắc chắn muốn xóa vĩnh viễn đôi giày này (Size ${sizeBadges}) khỏi hệ thống?`, async () => {
                         try {
+                            // 1. Đánh dấu đang xóa ngay lập tức để khóa UI & chặn hiện lại
+                            deletingIds.add(shoe.id);
                             delBtn.disabled = true;
+                            item.style.opacity = '0.4';
                             delBtn.innerHTML = '<svg class="w-5 h-5 animate-spin" fill="none" viewBox="0 0 24 24"><circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle><path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path></svg>';
-                            
-                            if (shoe.imageKitFileId) { await deleteFileFromImageKit(shoe.imageKitFileId); }
+
+                            // 2. Xóa trên Firestore trước để chắc chắn biến mất khỏi web khách hàng ngay lập tức
                             await deleteDoc(doc(db, "shoes", shoe.id));
-                            
-                            deleteStatus.innerText = "Đã xóa thành công.";
-                            await fetchShoes(); 
-                            setTimeout(() => { deleteStatus.innerText = ""; }, 2000);
-                        } catch(e) { showAlert("Lỗi khi xóa: " + e.message); }
+
+                            // 3. Xóa file ảnh trên ImageKit (chạy nền không chặn UI)
+                            if (shoe.imageKitFileId) {
+                                deleteFileFromImageKit(shoe.imageKitFileId);
+                            }
+
+                            // 4. Xóa hẳn khỏi mảng cục bộ và cập nhật giao diện ngay lập tức
+                            shoesData = shoesData.filter(s => s.id !== shoe.id);
+                            totalShoesBadge.innerText = shoesData.length;
+                            updateSizeFilterCounts();
+                            renderAdminList();
+
+                            deleteStatus.innerText = "✅ Đã xóa vĩnh viễn khỏi kho.";
+                            setTimeout(() => { deleteStatus.innerText = ""; }, 2500);
+                        } catch (e) {
+                            // Nếu xóa thất bại (mất mạng / lỗi quyền), khôi phục lại để admin biết
+                            deletingIds.delete(shoe.id);
+                            item.style.opacity = '1';
+                            delBtn.disabled = false;
+                            showAlert("❌ Không thể xóa ảnh (kiểm tra lại kết nối mạng): " + e.message);
+                            renderAdminList();
+                        }
                     });
                 };
-                adminProductList.appendChild(item);
+
+                fragment.appendChild(item);
             });
+
+            adminProductList.appendChild(fragment);
         }
+
+        // ==========================================
+        // CÀI ĐẶT THÔNG BÁO HẸN GIỜ
+        // ==========================================
+        async function fetchAnnounceSetting() {
+            try {
+                const docRef = doc(db, "settings", "announcement");
+                const docSnap = await getDoc(docRef);
+                if (docSnap.exists() && docSnap.data().targetTime) {
+                    announceTimeInput.value = docSnap.data().targetTime;
+                }
+            } catch (e) {
+                console.log("Lỗi tải cài đặt thông báo:", e);
+            }
+        }
+
+        saveAnnounceBtn.onclick = async () => {
+            if (!announceTimeInput.value) {
+                showAlert("Vui lòng chọn ngày giờ.");
+                return;
+            }
+            try {
+                saveAnnounceBtn.disabled = true;
+                saveAnnounceBtn.innerText = "Đang lưu...";
+                await setDoc(doc(db, "settings", "announcement"), {
+                    targetTime: announceTimeInput.value
+                }, { merge: true });
+                announceStatus.innerText = "✅ Đã lưu! Khách hàng sẽ thấy thanh thông báo.";
+                setTimeout(() => { announceStatus.innerText = ""; }, 4000);
+            } catch (e) {
+                showAlert("Lỗi: " + e.message);
+            } finally {
+                saveAnnounceBtn.disabled = false;
+                saveAnnounceBtn.innerText = "Lưu thông báo";
+            }
+        };
+
+        clearAnnounceBtn.onclick = async () => {
+            try {
+                clearAnnounceBtn.disabled = true;
+                clearAnnounceBtn.innerText = "Đang tắt...";
+                await setDoc(doc(db, "settings", "announcement"), { targetTime: "" }, { merge: true });
+                announceTimeInput.value = "";
+                announceStatus.innerText = "✅ Đã tắt thành công! Thanh thông báo đã bị gỡ.";
+                setTimeout(() => { announceStatus.innerText = ""; }, 4000);
+            } catch (e) {
+                showAlert("Lỗi: " + e.message);
+            } finally {
+                clearAnnounceBtn.disabled = false;
+                clearAnnounceBtn.innerText = "Tắt thông báo";
+            }
+        };
+
+        // ==========================================
+        // ĐĂNG NHẬP HỆ THỐNG
+        // ==========================================
+        function checkPass() {
+            if (passInput.value === '3119') {
+                passwordModal.classList.add('hidden');
+                adminSection.classList.remove('hidden');
+                startRealtimeShoesListener(); // Bắt đầu đồng bộ thời gian thực
+                fetchAnnounceSetting();
+            } else {
+                passError.classList.remove('hidden');
+            }
+        }
+        submitPassBtn.onclick = checkPass;
+        passInput.addEventListener('keypress', (e) => {
+            if (e.key === 'Enter') checkPass();
+        });
     </script>
 </body>
 </html>
